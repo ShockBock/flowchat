@@ -390,7 +390,10 @@ class Canvas(Gtk.Layout):
             self._context_menu(ev, hit, at)
         elif ev.button == 1:
             m = self._map()
-            if m and not in_open and x >= m[0] and y >= m[1] and x <= m[0] + MAP[0] and y <= m[1] + MAP[1]:
+            on_socket = hit and (hit[0] == 'in' and self._is_open(hit[1])
+                                 or hit[0] == 'out' and self._is_open(hit[1][0]))
+            # The open node and its sockets are in front of the map.
+            if m and not in_open and not on_socket and x >= m[0] and y >= m[1] and x <= m[0] + MAP[0] and y <= m[1] + MAP[1]:
                 self.drag = SimpleNamespace(kind='map', map=m, **start)
                 self._map_jump(x, y)
             elif hit and hit[0] == 'out':
