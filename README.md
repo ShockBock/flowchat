@@ -185,3 +185,7 @@ dialogue, warnings = script.loads(open('dialogues/harold.txt', encoding='utf-8')
 python3 -m unittest discover tests
 python3 tests/ui_check.py       # opens a window briefly
 ```
+
+## Licence
+
+[MIT](LICENSE)
