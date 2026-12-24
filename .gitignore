@@ -1,0 +1,4 @@
+__pycache__/
+# Your own dialogues stay out of the repository; only the sample is in it.
+dialogues/*
+!dialogues/harold.txt

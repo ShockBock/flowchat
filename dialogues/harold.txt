@@ -1,0 +1,64 @@
+# DIALOGUE SCRIPT v1
+#
+# Format notes (for humans, agents and parsers):
+#   - Lines starting with '#' are comments. Blank lines are ignored.
+#   - Indentation is cosmetic only. Every other line is `key: value`.
+#   - All text values are JSON string literals: double-quoted, with JSON
+#     escapes (\" \\ \n \t \uXXXX). Decode them with any JSON parser.
+#   - `start:` names the node the conversation opens with.
+#   - `node <id>:` opens a node block and `endnode` closes it.
+#   - Inside a node block:
+#       pos:        editor layout only (x, y); safe to ignore
+#       npc:        the line the NPC speaks when this node is reached
+#       choice:     a player response, in display order. The lines that
+#                   follow it, up to the next choice/endnode, belong to it:
+#         condition:  optional; free-text requirement for showing the choice
+#         goto:       <node id>  -> jump to that node
+#                     END        -> choosing this ends the dialogue
+#                     NONE       -> not connected yet (unfinished branch)
+#   - A node with no choices also ends the dialogue after the NPC speaks.
+
+dialogue: "Harold in the Hub"
+npc_name: "Harold"
+start: node_1
+
+node node_1:
+    pos: 80, 80
+    npc: "Well, well. Another wastelander come to gawk at the old ghoul?"
+    choice: "Who are you?"
+        goto: node_2
+    choice: "[Speech] You look like a man who knows things."
+        condition: "speech >= 50"
+        goto: node_3
+    choice: "I'll be going."
+        goto: END
+endnode
+
+node node_2:
+    pos: 460, 0
+    npc: "Name's Harold. Used to be a caravan master, before this tree started growin' out of my head."
+    choice: "A tree? In your head?"
+        goto: node_4
+    choice: "Tell me about the caravans."
+        goto: node_3
+    choice: "Goodbye."
+        goto: END
+endnode
+
+node node_3:
+    pos: 900, 420
+    npc: "Heh. Caravans out of the Hub... all gone now. Deathclaws got most of 'em.\nBut I hear things."
+    choice: "Back to my other questions."
+        goto: node_1
+    choice: "Thanks, Harold."
+        goto: END
+endnode
+
+node node_4:
+    pos: 900, 40
+    npc: "Bob. I call him Bob. Don't you mock Bob."
+    choice: "Nice to meet you, Bob."
+        goto: node_1
+    choice: "[Leave]"
+        goto: END
+endnode
